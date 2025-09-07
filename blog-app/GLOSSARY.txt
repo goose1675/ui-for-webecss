@@ -1,0 +1,236 @@
+# Compence Project Glossary
+
+This glossary explains the main components and technologies used in your Compence blog project. It is written for beginner coders.
+
+---
+
+## Tech Stack Overview
+
+- **Frontend:** React (with TypeScript), Material-UI (MUI), Vite
+- **Backend:** Java Spring Boot
+- **Database:** SQL Server (or similar relational DB)
+
+---
+
+
+
+
+
+
+
+------------------------------------------------------------------------------
+
+
+
+
+
+
+
+## Key Concepts & Components
+
+### 1. React
+A JavaScript library for building user interfaces. In this project, React is used to create the blog's interactive web pages.
+
+### 2. TypeScript
+A superset of JavaScript that adds static typing. It helps catch errors early and makes code easier to understand.
+
+### 3. Vite
+A fast development server and build tool for modern web projects. It runs your React app locally and bundles it for production.
+
+### 4. Material-UI (MUI)
+A popular React component library that provides ready-made, stylish UI elements like buttons, grids, modals, and more.
+
+### 5. Spring Boot
+A Java framework for building backend APIs quickly. It handles HTTP requests, connects to the database, and manages business logic.
+
+### 6. SQL Server
+A relational database system that stores your blog posts, users, and other data in tables.
+
+---
+
+
+
+
+
+------------------------------------------------------------------------------
+
+
+
+
+
+## Main Frontend Components
+
+### App.tsx
+The root component that sets up routing (navigation) for the app. It uses React Router to show different pages (like the dashboard, about page, or user list) based on the URL.
+
+### BlogDashboard.tsx
+
+The main page where users can:
+- View all blog posts
+- Add, edit, or delete posts
+- Like posts
+- Search posts
+- See reading time and post date
+- Open a modal to read the full blog post
+
+---
+
+
+
+
+
+
+
+
+
+------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+#### BlogDashboard.tsx 
+
+BlogDashboard.tsx is the heart of the frontend. It manages the display and interaction of all blog posts, and handles user actions like liking, searching, and reading blogs in detail.
+
+
+### AboutPage.tsx
+A simple page that explains what Compence is, who created it, and how to contact the creator.
+
+### UserListPage.tsx
+Shows a list of all users registered on the platform.
+
+### EmptyPage.tsx
+A placeholder page for routes that don't exist or are under construction.
+
+### main.tsx
+The entry point for the React app. It renders the `App` component into the HTML page.
+
+### index.css
+Global CSS styles for the app.
+
+---
+
+
+
+
+
+
+------------------------------------------------------------------------------
+
+
+
+
+## Main Backend Components
+
+### Blog.java
+A Java class (entity) representing a blog post. Fields include:
+- `id`: Unique identifier
+- `title`: Blog title
+- `content`: Blog content (set to allow long text)
+- `createdAt`: Date/time the blog was created
+- `likes`: Number of likes
+- `user`: The user who wrote the blog
+
+### BlogController.java
+Handles HTTP requests for blogs (like getting all blogs, liking a blog, etc.). Connects frontend actions to backend logic.
+
+### BlogService.java
+Contains the business logic for blogs (like updating, liking, or finding blogs).
+
+### User.java, UserController.java, UserService.java
+Similar to the blog files, but for user accounts.
+
+---
+
+
+
+
+------------------------------------------------------------------------------
+
+
+
+
+## How the Frontend Connects to the Backend
+
+- The frontend uses the `fetch` API to send HTTP requests (GET, POST, PUT, DELETE) to the backend's REST API endpoints (e.g., `/api/blogs`, `/api/users`).
+- The backend (Spring Boot) receives these requests, processes them, interacts with the database, and sends back JSON data.
+- The frontend updates its UI based on the data it receives from the backend.
+
+**Example:**
+- When you click "Like" on a blog post, the frontend sends a PUT request to `/api/blogs/{id}/like`. The backend updates the likes in the database and returns the updated blog post.
+
+---
+
+
+
+------------------------------------------------------------------------------
+
+
+
+
+
+## Vital Information
+
+- **Database changes:** If you change the structure of your Java entity classes (like making `content` longer), you may need to update your database schema.
+- **Frontend and backend must agree on data format:** The field names and data types in your frontend code should match those in your backend API responses.
+- **Modals/popups:** Used for actions like reading the full blog, searching, or showing user lists, to keep the main page clean.
+- **Component structure:** Each page or feature is a separate React component, making the code modular and easier to manage.
+
+---
+
+
+
+
+
+
+
+
+------------------------------------------------------------------------------
+
+
+
+
+
+#### In-Depth: How BlogDashboard.tsx Works
+
+**Purpose:**
+BlogDashboard.tsx is the heart of the frontend. It manages the display and interaction of all blog posts, and handles user actions like liking, searching, and reading blogs in detail.
+
+**Key Concepts:**
+- **React State (`useState`):** Keeps track of blogs, users, search terms, modal visibility, and more. When state changes, the UI updates automatically.
+- **Data Fetching (`useEffect`):** When the page loads, it fetches blog and user data from the backend using the `fetch` API. This is done inside a `useEffect` hook so it runs once when the component mounts.
+- **Event Handlers:** Functions like `handleLike`, `handleSearch`, and `handleOpenModal` respond to user actions (button clicks, typing, etc.). These update the state and may send requests to the backend.
+- **Material-UI Components:** Uses MUI's `Button`, `Dialog` (for modals), `Grid`, `Card`, and more to build a modern, responsive UI.
+- **Conditional Rendering:** Shows or hides parts of the UI (like modals or search results) based on the current state.
+- **Props and Component Structure:** May use child components for things like individual blog cards or modals, keeping code organized.
+
+**Typical Flow:**
+1. **Load Data:** On mount, fetches all blogs and users from the backend.
+2. **Display Blogs:** Maps over the list of blogs to show each one in a card, with title, author, date, reading time, and like button.
+3. **User Actions:**
+   - Clicking "Like" sends a request to the backend and updates the like count.
+   - Clicking a blog opens a modal with the full content.
+   - Search bar filters blogs by title or content.
+   - Add/Edit/Delete buttons (if present) open modals or forms for those actions, often with password protection.
+4. **Modals:** Uses MUI Dialogs to show popups for reading, searching, or managing blogs/users, without leaving the main page.
+
+**Beginner Tips:**
+- State and props are the main way data flows in React. Changing state triggers a re-render.
+- `useEffect` is used for side effects like data fetching.
+- Material-UI makes it easy to build good-looking UIs without writing much CSS.
+- Keeping logic for each feature (like likes or modals) in its own function makes the code easier to read and maintain.
+
+**Why It Matters:**
+Understanding BlogDashboard.tsx helps you see how a real-world React app manages data, user actions, and UI updates. It's a great example of combining React hooks, state, and a component library to build a dynamic web page.
+
+**Key features:**
+- Uses React state (`useState`) to manage data and UI.
+- Fetches blog and user data from the backend using `fetch`.
+- Uses Material-UI for layout and styling.
+- Handles modals/popups for actions like search, user list, and reading full posts. 
